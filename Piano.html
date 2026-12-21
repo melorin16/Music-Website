@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>آموزش مقدماتی پیانو</title>
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+    <div class="lesson">
+        <h1>آموزش مقدماتی پیانو 🎹</h1>
+        <h2>درس اول: آشنایی با نت‌ها</h2>
+        <p>پیانو از کلیدهای سفید و سیاه تشکیل شده است. هر کلید یک صدای مشخص دارد.</p>
+        <p>برای شنیدن صدای نت‌ها روی کلیدها کلیک کن:</p>
+
+        <div class="keys">
+            <button class="key" onclick="playNote('do.mp3')">دو</button>
+            <button class="key" onclick="playNote('re.mp3')">ر</button>
+            <button class="key" onclick="playNote('mi.mp3')">می</button>
+            <button class="key" onclick="playNote('fa.mp3')">فا</button>
+            <button class="key" onclick="playNote('sol.mp3')">سل</button>
+        </div>
+
+        <h3>نت‌های درس اول</h3>
+        <p>دو - ر - می - فا - سل</p>
+        <p>تمرین: روی هر کلید کلیک کن و به صدای آن گوش بده. سعی کن نام نت‌ها را به خاطر بسپاری.</p>
+
+        <a href="index.html" class="back-home">🎵 بازگشت به صفحه اصلی 🎶</a>
+    </div>
+
+    <div class="floating-notes">
+        <span>♫</span>
+        <span>♪</span>
+        <span>♬</span>
+        <span>🎸</span>
+        <span>🎻</span>
+        <span>🎹</span>
+        <span>♪</span>
+        <span>♫</span>
+    </div>
+
+    <script>
+        let audioCtx;
+        const noteFreqs = {
+            'do.mp3': 261.63,
+            're.mp3': 293.66,
+            'mi.mp3': 329.63,
+            'fa.mp3': 349.23,
+            'sol.mp3': 392.00
+        };
+
+        function playNote(file) {
+            const freq = noteFreqs[file];
+            if (!freq) return;
+
+            if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            if (audioCtx.state === 'suspended') audioCtx.resume();
+
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+
+            osc.type = 'triangle';
+            osc.frequency.value = freq;
+
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+
+            gain.gain.setValueAtTime(0.4, audioCtx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 1.2);
+
+            osc.start();
+            osc.stop(audioCtx.currentTime + 1.2);
+        }
+    </script>
+</body>
+</html>
