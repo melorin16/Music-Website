@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>آموزش هنگ درام</title>
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+    <section class="lesson">
+        <h1>آموزش مقدماتی هنگ درام</h1>
+        <p>هنگ درام سازی آرامش‌بخش و زیباست که با ضربه زدن به قسمت‌های مختلف آن نواخته می‌شود.</p>
+
+        <h2>نت‌های هنگ درام</h2>
+        <p>روی هر دکمه کلیک کن تا صدای نت را بشنوی.</p>
+
+        <div class="keys">
+            <button class="key" onclick="playNote(261.63)">دو</button>
+            <button class="key" onclick="playNote(293.66)">ر</button>
+            <button class="key" onclick="playNote(329.63)">می</button>
+            <button class="key" onclick="playNote(349.23)">فا</button>
+            <button class="key" onclick="playNote(392)">سل</button>
+            <button class="key" onclick="playNote(440)">لا</button>
+            <button class="key" onclick="playNote(493.88)">سی</button>
+        </div>
+
+        <h3>نکته آموزشی</h3>
+        <p>برای نواختن هنگ درام، با نوک انگشتان به آرامی به قسمت‌های مختلف ساز ضربه می‌زنیم.</p>
+
+        <a href="index.html" class="back-home">🎵 بازگشت به صفحه اصلی</a>
+    </section>
+
+    <div class="floating-notes">
+        <span>♫</span>
+        <span>♪</span>
+        <span>♬</span>
+        <span>🎸</span>
+        <span>🎻</span>
+        <span>🎹</span>
+        <span>♪</span>
+        <span>♫</span>
+    </div>
+
+    <script>
+        let audioCtx;
+
+        function playNote(freq) {
+            if (!freq) return;
+
+            if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            if (audioCtx.state === 'suspended') audioCtx.resume();
+
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+
+            osc.type = 'sine';
+            osc.frequency.value = freq;
+
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+
+            gain.gain.setValueAtTime(0.5, audioCtx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 1.8);
+
+            osc.start();
+            osc.stop(audioCtx.currentTime + 1.8);
+        }
+    </script>
+</body>
+</html>
