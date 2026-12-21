@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>آموزش گیتار</title>
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+    <section class="lesson">
+        <h1>🎸 آموزش مقدماتی گیتار</h1>
+        <p>گیتار یک ساز زهی است که با زخمه زدن به سیم‌های آن می‌توان نت‌ها و آهنگ‌های مختلفی نواخت.</p>
+
+        <h2>نت‌های گیتار</h2>
+        <p>برای شنیدن صدای هر نت روی دکمه آن کلیک کن.</p>
+
+        <div class="keys">
+            <button class="key" onclick="playString('E2')">می بم</button>
+            <button class="key" onclick="playString('A2')">لا</button>
+            <button class="key" onclick="playString('D3')">ر</button>
+            <button class="key" onclick="playString('G3')">سل</button>
+            <button class="key" onclick="playString('B3')">سی</button>
+            <button class="key" onclick="playString('E4')">می زیر</button>
+        </div>
+
+        <h3>آشنایی با گیتار</h3>
+        <p>گیتار معمولاً شش سیم دارد. هر سیم صدای متفاوتی تولید می‌کند و با ترکیب نت‌ها می‌توان ملودی‌های زیبا نواخت.</p>
+
+        <a href="index.html" class="back-home">🎵 بازگشت به صفحه اصلی</a>
+    </section>
+
+    <div class="floating-notes">
+        <span>♫</span>
+        <span>♪</span>
+        <span>♬</span>
+        <span>🎸</span>
+        <span>🎻</span>
+        <span>🎹</span>
+        <span>♪</span>
+        <span>♫</span>
+    </div>
+
+    <script>
+        let audioCtx;
+        const guitarStrings = {
+            'E2': 82.41,
+            'A2': 110.00,
+            'D3': 146.83,
+            'G3': 196.00,
+            'B3': 246.94,
+            'E4': 329.63
+        };
+
+        function playString(note) {
+            const freq = guitarStrings[note];
+            if (!freq) return;
+
+            if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            if (audioCtx.state === 'suspended') audioCtx.resume();
+
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+
+            osc.type = 'sawtooth';
+            osc.frequency.value = freq;
+
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+
+            gain.gain.setValueAtTime(0.3, audioCtx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 1.4);
+
+            osc.start();
+            osc.stop(audioCtx.currentTime + 1.4);
+        }
+    </script>
+</body>
+</html>
